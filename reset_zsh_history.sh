@@ -9,6 +9,7 @@ echo "[reset_zsh_history] Preparing default commands..."
 default_commands=(
   'ai-code-puppy'
   'ai-copilot'
+  'ai-gemini'
   'ai-code-puppy'
   'ai-code-puppy-update'
   'ai-code-puppy-force-update'

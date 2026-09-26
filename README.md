@@ -52,6 +52,7 @@ Collection of useful scripts for macOS system maintenance, Git repository manage
 - **`ai-wibey.sh`** - Launches [Wibey CLI](https://wibey.walmart.com/cli) via `caffeinate -d -m`; auto-redirects to `~/Documents` if invoked from `$HOME`
 - **`ai-code-puppy.sh`** - Launches Code Puppy (interactive mode) via `caffeinate -d -m`; auto-redirects to `~/Documents` if invoked from `$HOME`. Also handles Code Puppy self-updates via dedicated commands (see below).
 - **`ai-copilot.sh`** - Launches GitHub Copilot CLI in interactive suggest mode via `caffeinate -d -m`; unsets HTTP(S) proxies before launch and disables built-in MCPs; auto-redirects to `~/Documents` if invoked from `$HOME`
+- **`ai-gemini.sh`** - Launches GitHub Gemini CLI in interactive suggest mode via `caffeinate -d -m`; unsets HTTP(S) proxies before launch and disables built-in MCPs; auto-redirects to `~/Documents` if invoked from `$HOME`
 
 ## Alias Configuration
 
@@ -103,6 +104,7 @@ alias ai-code-puppy="$HOME/Documents/scripts/ai-code-puppy.sh"
 alias ai-code-puppy-update="$HOME/Documents/scripts/ai-code-puppy.sh update-code-puppy"
 alias ai-code-puppy-force-update="$HOME/Documents/scripts/ai-code-puppy.sh force-update-code-puppy"
 alias ai-copilot="$HOME/Documents/scripts/ai-copilot.sh"
+alias ai-gemini="$HOME/Documents/scripts/ai-gemini.sh"
 alias ai-wibey="$HOME/Documents/scripts/ai-wibey.sh"
 ```
 
