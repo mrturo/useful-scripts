@@ -49,7 +49,7 @@ startCodePuppyPf() {
   if [[ "$PWD" != "$pfDir" && "$PWD" != "$pfDir"/* ]]; then
     cd "$pfDir"
   fi
-  startCodePuppy --agent pf-orchestrator
+  startCodePuppy --agent pf-orchestrator --yolo true
 }
 
 # secondsSinceLastUpdate: echoes elapsed seconds since last successful update,
