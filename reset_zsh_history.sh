@@ -8,6 +8,8 @@ echo "[reset_zsh_history] History file cleaned."
 echo "[reset_zsh_history] Preparing default commands..."
 default_commands=(
   'ai-code-puppy'
+  'ai-claude'
+  'ai-claude-pf'
   'ai-copilot'
   'ai-gemini'
   'ai-code-puppy'
