@@ -13,6 +13,7 @@ default_commands=(
   'ai-copilot'
   'ai-gemini'
   'ai-code-puppy'
+  'ai-code-puppy-pf'
   'ai-code-puppy-update'
   'ai-code-puppy-force-update'
   'ai-wibey'

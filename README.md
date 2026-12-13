@@ -27,6 +27,7 @@ Collection of useful scripts for macOS system maintenance, Git repository manage
 ### Notable Commands in `ai-code-puppy.sh`
 
 - `start` (default, no args) – First runs the non-forced update flow (`update-code-puppy`) as a best-effort step: if it's blocked by the 7-day check or fails for any other reason, it's silently skipped. Either way, Code Puppy is then always launched in interactive mode.
+- `start-pf` – Same best-effort update, then launches Code Puppy from `~/Documents/reps-personal/pf` (redirects there if invoked from outside it) with `--agent pf-orchestrator`.
 - `update-code-puppy` – Unsets proxies and updates Code Puppy via the official installer, but only if at least 7 days have passed since the last successful update. Otherwise, it aborts and reports how many days remain. (When invoked directly like this, it does NOT launch Code Puppy afterwards.)
 - `force-update-code-puppy` – Same update flow, but skips the 7-day check (always attempts the update). The last-update timestamp file (`.ai-code-puppy-last-update`) is only written when the update succeeds. (Does NOT launch Code Puppy afterwards.)
 
@@ -103,6 +104,7 @@ alias maven-deps-manager="$HOME/Documents/scripts/maven_deps_manager.sh --delete
 
 # AI
 alias ai-code-puppy="$HOME/Documents/scripts/ai-code-puppy.sh"
+alias ai-code-puppy-pf="$HOME/Documents/scripts/ai-code-puppy.sh start-pf"
 alias ai-code-puppy-update="$HOME/Documents/scripts/ai-code-puppy.sh update-code-puppy"
 alias ai-code-puppy-force-update="$HOME/Documents/scripts/ai-code-puppy.sh force-update-code-puppy"
 alias ai-claude="$HOME/Documents/scripts/ai-claude.sh"
