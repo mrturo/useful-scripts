@@ -12,4 +12,4 @@ if [[ "$PWD" != "$PF_DIR" && "$PWD" != "$PF_DIR"/* ]]; then
   cd "$PF_DIR"
 fi
 
-exec caffeinate -d -m -- zsh -c "source $HOME/Documents/scripts/unset_proxies.sh; claude --agent pf-orchestrator"
+exec caffeinate -d -m -- zsh -c "source $HOME/Documents/scripts/unset_proxies.sh; PONYTAIL_DEFAULT_MODE=lite claude --agent pf-orchestrator"

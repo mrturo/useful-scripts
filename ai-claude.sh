@@ -11,4 +11,4 @@ if [[ "$PWD" == "$HOME" ]]; then
   cd "$HOME/Documents"
 fi
 
-exec caffeinate -d -m -- zsh -c "source $HOME/Documents/scripts/unset_proxies.sh; claude"
+exec caffeinate -d -m -- zsh -c "source $HOME/Documents/scripts/unset_proxies.sh; PONYTAIL_DEFAULT_MODE=lite claude"
