@@ -6,7 +6,7 @@
 # Commands:
 #   ./ai-claude.sh                 -> update (best-effort) + start Claude (default)
 #   ./ai-claude.sh start [args]    -> same, explicit; extra args are passed to claude
-#   ./ai-claude.sh start-pf [args] -> same, but from ~/Documents/reps-personal/pf with '--agent pf-orchestrator'
+#   ./ai-claude.sh start-pf [args] -> same, with '--agent pf-orchestrator'; if not inside ~/Documents/reps-personal/pf, warns and asks to move there (aborts if declined)
 #   ./ai-claude.sh check-update    -> only reports whether a newer version exists (installs nothing)
 #   ./ai-claude.sh update-claude   -> brew upgrade --cask claude-code (only if outdated)
 
@@ -32,10 +32,18 @@ startClaude() {
     _ "$SCRIPT_DIR/unset_proxies.sh" "$@"
 }
 
-# startClaudePf: like startClaude, but from the PF repo with the pf-orchestrator agent
+# startClaudePf: like startClaude, with the pf-orchestrator agent; asks to move to the PF repo if outside it, aborts otherwise
 startClaudePf() {
   local pfDir="$HOME/Documents/reps-personal/pf"
   if [[ "$PWD" != "$pfDir" && "$PWD" != "$pfDir"/* ]]; then
+    echo -e "${YELLOW}Warning: you are not inside ${pfDir}.${NC}"
+    echo -e "${YELLOW}Current directory: ${PWD}${NC}"
+    local answer=""
+    read -r -p "Move to ${pfDir} and continue? [y/N] " answer || true
+    if [[ ! "$answer" =~ ^[Yy]([Ee][Ss])?$ ]]; then
+      echo -e "${RED}Aborted.${NC}"
+      exit 1
+    fi
     cd "$pfDir"
   fi
   startClaude --agent pf-orchestrator "$@"

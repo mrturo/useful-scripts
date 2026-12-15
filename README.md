@@ -34,7 +34,7 @@ Collection of useful scripts for macOS system maintenance, Git repository manage
 ### Notable Commands in `ai-claude.sh`
 
 - `start` (default, no args) – Best-effort update (`brew upgrade --cask claude-code`, only if outdated; failures are ignored), then launches Claude Code with `--remote-control`. Extra args are passed to `claude`.
-- `start-pf` – Same best-effort update, then launches Claude Code from `~/Documents/reps-personal/pf` (redirects there if invoked from outside it) with `--agent pf-orchestrator`.
+- `start-pf` – Same best-effort update, then launches Claude Code with `--agent pf-orchestrator`. If invoked from outside `~/Documents/reps-personal/pf`, it shows a warning and asks whether to move there (default: no). If accepted it moves automatically; otherwise the operation is aborted.
 - `check-update` – Only reports whether a newer version is available; installs nothing.
 - `update-claude` – Unsets proxies and upgrades the cask if outdated. Does NOT launch Claude afterwards.
 
