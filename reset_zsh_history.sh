@@ -10,6 +10,8 @@ default_commands=(
   'ai-code-puppy'
   'ai-claude'
   'ai-claude-pf'
+  'ai-claude-check-update'
+  'ai-claude-update'
   'ai-copilot'
   'ai-gemini'
   'ai-code-puppy'

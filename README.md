@@ -31,6 +31,13 @@ Collection of useful scripts for macOS system maintenance, Git repository manage
 - `update-code-puppy` – Unsets proxies and updates Code Puppy via the official installer, but only if at least 7 days have passed since the last successful update. Otherwise, it aborts and reports how many days remain. (When invoked directly like this, it does NOT launch Code Puppy afterwards.)
 - `force-update-code-puppy` – Same update flow, but skips the 7-day check (always attempts the update). The last-update timestamp file (`.ai-code-puppy-last-update`) is only written when the update succeeds. (Does NOT launch Code Puppy afterwards.)
 
+### Notable Commands in `ai-claude.sh`
+
+- `start` (default, no args) – Best-effort update (`brew upgrade --cask claude-code`, only if outdated; failures are ignored), then launches Claude Code with `--remote-control`. Extra args are passed to `claude`.
+- `start-pf` – Same best-effort update, then launches Claude Code from `~/Documents/reps-personal/pf` (redirects there if invoked from outside it) with `--agent pf-orchestrator`.
+- `check-update` – Only reports whether a newer version is available; installs nothing.
+- `update-claude` – Unsets proxies and upgrades the cask if outdated. Does NOT launch Claude afterwards.
+
 ### Development
 - **`batch_repo_maintenance.sh`** - Batch maintenance for multiple repositories
 - **`clean_build_artifacts.sh`** - Clean build artifacts generated during software development
@@ -52,8 +59,7 @@ Collection of useful scripts for macOS system maintenance, Git repository manage
 ### AI Tools
 - **`ai-wibey.sh`** - Launches [Wibey CLI](https://wibey.walmart.com/cli) via `caffeinate -d -m`; auto-redirects to `~/Documents` if invoked from `$HOME`
 - **`ai-code-puppy.sh`** - Launches Code Puppy (interactive mode) via `caffeinate -d -m`; auto-redirects to `~/Documents` if invoked from `$HOME`. Also handles Code Puppy self-updates via dedicated commands (see below).
-- **`ai-claude.sh`** - Launches Claude Code via `caffeinate -d -m`; unsets HTTP(S) proxies before launch; auto-redirects to `~/Documents` if invoked from `$HOME`
-- **`ai-claude-pf.sh`** - Launches `claude --agent pf-orchestrator` via `caffeinate -d -m`; unsets HTTP(S) proxies before launch; auto-redirects to `~/Documents/reps-personal/pf` if invoked from outside it
+- **`ai-claude.sh`** - Launches Claude Code via `caffeinate -d -m`; unsets HTTP(S) proxies before launch; auto-redirects to `~/Documents` if invoked from `$HOME`. Also handles Claude Code updates (see below).
 - **`ai-copilot.sh`** - Launches GitHub Copilot CLI in interactive suggest mode via `caffeinate -d -m`; unsets HTTP(S) proxies before launch and disables built-in MCPs; auto-redirects to `~/Documents` if invoked from `$HOME`
 - **`ai-gemini.sh`** - Launches GitHub Gemini CLI in interactive suggest mode via `caffeinate -d -m`; unsets HTTP(S) proxies before launch and disables built-in MCPs; auto-redirects to `~/Documents` if invoked from `$HOME`
 
@@ -108,7 +114,9 @@ alias ai-code-puppy-pf="$HOME/Documents/scripts/ai-code-puppy.sh start-pf"
 alias ai-code-puppy-update="$HOME/Documents/scripts/ai-code-puppy.sh update-code-puppy"
 alias ai-code-puppy-force-update="$HOME/Documents/scripts/ai-code-puppy.sh force-update-code-puppy"
 alias ai-claude="$HOME/Documents/scripts/ai-claude.sh"
-alias ai-claude-pf="$HOME/Documents/scripts/ai-claude-pf.sh"
+alias ai-claude-pf="$HOME/Documents/scripts/ai-claude.sh start-pf"
+alias ai-claude-check-update="$HOME/Documents/scripts/ai-claude.sh check-update"
+alias ai-claude-update="$HOME/Documents/scripts/ai-claude.sh update-claude"
 alias ai-copilot="$HOME/Documents/scripts/ai-copilot.sh"
 alias ai-gemini="$HOME/Documents/scripts/ai-gemini.sh"
 alias ai-wibey="$HOME/Documents/scripts/ai-wibey.sh"
