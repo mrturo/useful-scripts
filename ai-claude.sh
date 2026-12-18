@@ -27,9 +27,8 @@ startClaude() {
   if [[ "$PWD" == "$HOME" ]]; then
     cd "$HOME/Documents"
   fi
-  # Args go through "$@" (not string-interpolated) so quoting is preserved.
-  exec caffeinate -d -m -- zsh -c 'source "$1"; shift; PONYTAIL_DEFAULT_MODE=lite claude --remote-control "$@"' \
-    _ "$SCRIPT_DIR/unset_proxies.sh" "$@"
+  # Proxies are already unset by runUpdateClaude (sourced in this shell); exec inherits the env.
+  PONYTAIL_DEFAULT_MODE=lite exec caffeinate -d -m -- claude --remote-control "$@"
 }
 
 # startClaudePf: like startClaude, with the pf-orchestrator agent; asks to move to the PF repo if outside it, aborts otherwise
