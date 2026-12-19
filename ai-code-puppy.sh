@@ -78,6 +78,53 @@ recordSuccessfulUpdate() {
 }
 
 CODE_PUPPY_VENV_PYTHON="$HOME/.code-puppy-venv/bin/python"
+CISCO_VPN_ENDPOINT="https://puppy.walmart.com/api/releases/latest"
+
+# checkCiscoVpn: verifies that Cisco Secure Client reports an active VPN
+# connection and that the Puppy API is reachable through the current network.
+checkCiscoVpn() {
+  local vpnCli=""
+  local vpnStatus=""
+  local cliCandidate
+
+  for cliCandidate in \
+    "/opt/cisco/secureclient/bin/vpn" \
+    "/Applications/Cisco/Cisco Secure Client.app/Contents/Resources/vpn"; do
+    if [ -x "$cliCandidate" ]; then
+      vpnCli="$cliCandidate"
+      break
+    fi
+  done
+
+  if [ -n "$vpnCli" ]; then
+    vpnStatus="$("$vpnCli" status 2>/dev/null || true)"
+    if ! printf '%s\n' "$vpnStatus" | grep -Eiq 'connected|conectado'; then
+      echo -e "${RED}Cisco Secure VPN does not report an active connection.${NC}"
+      echo -e "${YELLOW}Connect to the VPN and run this command again.${NC}"
+      return 1
+    fi
+  elif command -v scutil >/dev/null 2>&1; then
+    # Fallback for installations where the Cisco CLI is not exposed at the
+    # usual path. scutil reports the system VPN connection state.
+    vpnStatus="$(scutil --nc list 2>/dev/null || true)"
+    if ! printf '%s\n' "$vpnStatus" | grep -Eiq 'Cisco.*Connected|Connected.*Cisco'; then
+      echo -e "${RED}No active Cisco Secure VPN connection was found.${NC}"
+      echo -e "${YELLOW}Connect to the VPN and run this command again.${NC}"
+      return 1
+    fi
+  else
+    echo -e "${RED}Cisco Secure Client was not found on this computer.${NC}"
+    return 1
+  fi
+
+  if ! curl -skfS --max-time 10 "$CISCO_VPN_ENDPOINT" >/dev/null 2>&1; then
+    echo -e "${RED}Cisco Secure VPN appears connected, but the Puppy endpoint is not reachable.${NC}"
+    echo -e "${YELLOW}Check the VPN connection and try again.${NC}"
+    return 1
+  fi
+
+  echo -e "${GREEN}Cisco Secure VPN is active and the Puppy endpoint is responding.${NC}"
+}
 
 # getInstalledVersion: echoes the installed code_puppy package version, or
 # nothing if it can't be determined (missing venv, broken install, etc).
@@ -198,6 +245,10 @@ runUpdatePuppy() {
 
 # --- Commands ----------------------------------------------------------------
 
+if ! checkCiscoVpn; then
+  exit 1
+fi
+
 case "${1:-start}" in
   start)
     echo -e "${GREEN}Checking Code Puppy update before starting...${NC}"
@@ -219,7 +270,7 @@ case "${1:-start}" in
     ;;
   *)
     echo -e "${RED}Unknown command: ${YELLOW}${1}${NC}"
-    echo -e "${YELLOW}Uso:${NC} ./ai-code-puppy.sh [start|start-pf|update-code-puppy|force-update-code-puppy]"
+    echo -e "${YELLOW}Usage:${NC} ./ai-code-puppy.sh [start|start-pf|update-code-puppy|force-update-code-puppy]"
     exit 1
     ;;
 esac
