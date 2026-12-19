@@ -3,3 +3,4 @@
 .maven_deps_last_run
 .ai-code-puppy-last-update
 tmp/
+allowed_code_puppy_directories.json

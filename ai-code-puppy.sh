@@ -31,8 +31,75 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAST_UPDATE_FILE="$SCRIPT_DIR/.ai-code-puppy-last-update"
 UPDATE_INTERVAL_DAYS=4
 UPDATE_INTERVAL_SECONDS=$((UPDATE_INTERVAL_DAYS * 24 * 60 * 60))
+ALLOWED_DIRECTORIES_FILE="$SCRIPT_DIR/allowed_code_puppy_directories.json"
 
 # --- Helpers ---------------------------------------------------------------
+
+# checkAllowedWorkingDirectory: allows the current directory and all of its
+# descendants when they are rooted in one of the configured directories.
+# With an empty configuration, the legacy home-directory redirect remains active.
+checkAllowedWorkingDirectory() {
+  if [ ! -f "$ALLOWED_DIRECTORIES_FILE" ]; then
+    echo -e "${RED}Allowed directories configuration was not found:${NC} $ALLOWED_DIRECTORIES_FILE"
+    return 1
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo -e "${RED}Python 3 is required to validate the allowed directories.${NC}"
+    return 1
+  fi
+
+  if ! python3 - "$PWD" "$ALLOWED_DIRECTORIES_FILE" <<'PY'
+import json
+import os
+import sys
+
+current_directory = os.path.realpath(sys.argv[1])
+configuration_file = sys.argv[2]
+home_directory = os.path.realpath(os.path.expanduser("~"))
+documents_directory = os.path.realpath(os.path.join(home_directory, "Documents"))
+
+try:
+    with open(configuration_file, encoding="utf-8") as file_handle:
+        allowed_directories = json.load(file_handle)
+except (OSError, json.JSONDecodeError):
+    sys.exit(1)
+
+if not isinstance(allowed_directories, list) or not all(
+    isinstance(directory, str) and directory for directory in allowed_directories
+):
+    sys.exit(1)
+
+# An empty list preserves the legacy behavior: startCodePuppy redirects
+# directly from the home directory to ~/Documents.
+if not allowed_directories:
+    sys.exit(0)
+
+# HOME and ~/Documents are never broad allowed roots. If either path is
+# listed, only explicitly listed descendants can be used.
+ignored_roots = {home_directory, documents_directory}
+for directory in allowed_directories:
+    allowed_root = os.path.realpath(os.path.expanduser(directory))
+    if allowed_root in ignored_roots:
+        if current_directory == allowed_root:
+            sys.exit(1)
+        continue
+    try:
+        if os.path.commonpath((current_directory, allowed_root)) == allowed_root:
+            sys.exit(0)
+    except ValueError:
+        continue
+
+sys.exit(1)
+PY
+  then
+    echo -e "${RED}Code Puppy can only be started from an allowed directory or one of its subdirectories.${NC}"
+    echo -e "${YELLOW}Current directory:${NC} $PWD"
+    echo -e "${YELLOW}Allowed directories are configured in:${NC} $ALLOWED_DIRECTORIES_FILE"
+    return 1
+  fi
+
+  echo -e "${GREEN}Working directory is allowed: ${PWD}${NC}"
+}
 
 # startCodePuppy: launches Code Puppy interactively
 startCodePuppy() {
@@ -244,6 +311,10 @@ runUpdatePuppy() {
 }
 
 # --- Commands ----------------------------------------------------------------
+
+if ! checkAllowedWorkingDirectory; then
+  exit 1
+fi
 
 if ! checkCiscoVpn; then
   exit 1
