@@ -1,0 +1,6 @@
+{
+  "accounts": [
+    { "name": "personal", "rank": 1, "config_dir": "~/.claude" },
+    { "name": "work",     "rank": 2, "config_dir": "~/.claude-work" }
+  ]
+}
