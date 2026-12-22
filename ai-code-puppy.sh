@@ -15,7 +15,7 @@
 # Commands:
 #   ./ai-code-puppy.sh                    -> update (best-effort) + start Code Puppy (default)
 #   ./ai-code-puppy.sh start              -> update (best-effort) + start Code Puppy (explicit)
-#   ./ai-code-puppy.sh start-pf           -> same, but from ~/Documents/reps-personal/pf with '--agent pf-orchestrator'
+#   ./ai-code-puppy.sh start-pf           -> same, but from ~/Documents/reps-personal/pf with '--agent pf-agt-orchestrator'
 #   ./ai-code-puppy.sh update-code-puppy       -> update only, stops if <7 days since last update
 #   ./ai-code-puppy.sh force-update-code-puppy -> update only, ignoring the 7-day check
 
@@ -110,13 +110,13 @@ startCodePuppy() {
   exec caffeinate -d -m -- "$HOME/.code-puppy-venv/bin/code-puppy" -i "$@"
 }
 
-# startCodePuppyPf: like startCodePuppy, but from the PF repo with the pf-orchestrator agent
+# startCodePuppyPf: like startCodePuppy, but from the PF repo with the pf-agt-orchestrator agent
 startCodePuppyPf() {
   local pfDir="$HOME/Documents/reps-personal/pf"
   if [[ "$PWD" != "$pfDir" && "$PWD" != "$pfDir"/* ]]; then
     cd "$pfDir"
   fi
-  startCodePuppy --agent pf-orchestrator --yolo true
+  startCodePuppy --agent pf-agt-orchestrator --yolo true
 }
 
 # secondsSinceLastUpdate: echoes elapsed seconds since last successful update,
@@ -329,7 +329,7 @@ case "${1:-start}" in
     startCodePuppy
     ;;
   start-pf)
-    echo -e "${GREEN}Checking Code Puppy update before starting (pf-orchestrator)...${NC}"
+    echo -e "${GREEN}Checking Code Puppy update before starting (pf-agt-orchestrator)...${NC}"
     runUpdatePuppy "false" || true
     startCodePuppyPf
     ;;

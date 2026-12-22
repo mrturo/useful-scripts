@@ -10,7 +10,7 @@
 # Commands:
 #   ./ai-claude.sh                 -> update (best-effort) + start Claude (default)
 #   ./ai-claude.sh start [args]    -> same, explicit; extra args are passed to claude
-#   ./ai-claude.sh start-pf [args] -> same, with '--agent pf-orchestrator'; if not inside ~/Documents/reps-personal/pf, warns and asks to move there (aborts if declined)
+#   ./ai-claude.sh start-pf [args] -> same, with '--agent pf-agt-orchestrator'; if not inside ~/Documents/reps-personal/pf, warns and asks to move there (aborts if declined)
 #   ./ai-claude.sh check-update    -> only reports whether a newer version exists (installs nothing)
 #   ./ai-claude.sh update-claude   -> brew upgrade --cask claude-code (only if outdated)
 
@@ -99,7 +99,7 @@ startClaude() {
   PONYTAIL_DEFAULT_MODE=lite exec caffeinate -d -m -- claude --remote-control "$@"
 }
 
-# startClaudePf: like startClaude, with the pf-orchestrator agent; asks to move to the PF repo if outside it, aborts otherwise
+# startClaudePf: like startClaude, with the pf-agt-orchestrator agent; asks to move to the PF repo if outside it, aborts otherwise
 startClaudePf() {
   local pfDir="$HOME/Documents/reps-personal/pf"
   if [[ "$PWD" != "$pfDir" && "$PWD" != "$pfDir"/* ]]; then
@@ -113,7 +113,7 @@ startClaudePf() {
     fi
     cd "$pfDir"
   fi
-  startClaude --agent pf-orchestrator "$@"
+  startClaude --agent pf-agt-orchestrator "$@"
 }
 
 # isOutdated: succeeds if brew reports a newer claude-code cask.
